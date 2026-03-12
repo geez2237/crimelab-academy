@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrimeLab Academy</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#020617;color:white}
+header{background:#020617;padding:20px;text-align:center;border-bottom:1px solid #1e293b}
+nav a{color:white;margin:0 8px;text-decoration:none;font-weight:bold}
+.hero{padding:70px;text-align:center;background:linear-gradient(135deg,#020617,#1e293b)}
+.section{padding:50px;text-align:center}
+.card-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:20px}
+.card{background:#1e293b;border-radius:14px;padding:20px;box-shadow:0 0 12px rgba(0,0,0,0.5)}
+button{background:#22c55e;border:none;padding:10px 20px;border-radius:8px;color:black;font-weight:bold;cursor:pointer;margin-top:10px}
+input,textarea{padding:10px;border-radius:6px;border:none;width:80%;margin-top:10px}
+footer{background:#020617;text-align:center;padding:20px;margin-top:40px;border-top:1px solid #1e293b}
+.badge{background:#22c55e;color:black;padding:5px 10px;border-radius:6px;margin-left:10px;font-size:12px}
+.leaderboard{max-width:500px;margin:auto;text-align:left}
+</style>
+</head>
+<body><header>
+<h1>CrimeLab Academy</h1>
+<p>Cybercrime • Digital Forensics • Investigation Training</p>
+<nav>
+<a href="#daily">Daily Challenge</a>
+<a href="#cases">Cases</a>
+<a href="#ai">AI Generator</a>
+<a href="#assistant">AI Detective</a>
+<a href="#osint">OSINT Engine</a>
+<a href="#tools">Tools</a>
+<a href="#courses">Courses</a>
+<a href="#puzzles">Puzzle Vault</a>
+<a href="#earn">Earn</a>
+<a href="#leaderboard">Leaderboard</a>
+</nav>
+</header><section class="hero">
+<h2>Train Like a Professional Cyber Investigator</h2>
+<p>Solve crimes, analyze digital evidence, and master cyber forensics.</p>
+<button onclick="joinAcademy()">Start Investigation</button>
+</section><section id="daily" class="section">
+<h2>Daily Hacker Challenge</h2>
+<div class="card">
+<p>Encrypted clue:</p>
+<p id="dailyCode">U3VzcGVjdCB1c2VkIGEgdmlydHVhbCBwcml2YXRlIG5ldHdvcms=</p>
+<button onclick="decodeDaily()">Decode Clue</button>
+<p id="dailyResult"></p>
+</div>
+</section><section id="cases" class="section">
+<h2>Investigation Cases</h2>
+<div class="card-container">
+<div class="card">
+<h3>Crypto Wallet Theft</h3>
+<p>Identify the phishing attacker.</p>
+<button onclick="solveCase()">Investigate</button>
+</div>
+<div class="card">
+<h3>University Server Breach</h3>
+<p>Someone downloaded exam files.</p>
+<button onclick="alert('Evidence system coming soon')">Analyze</button>
+</div>
+</div>
+</section><section id="ai" class="section">
+<h2>AI Crime Case Generator</h2>
+<input id="crimeInput" placeholder="Example: hacker stole bitcoin">
+<br>
+<button onclick="generateCase()">Generate</button>
+<div class="card" id="aiCase" style="margin-top:20px"></div>
+</section><section id="assistant" class="section">
+<h2>AI Detective Assistant</h2>
+<p>Ask the AI to analyze investigation evidence.</p>
+<textarea id="aiQuestion" placeholder="Example: Analyze these login logs"></textarea>
+<button onclick="askAI()">Analyze Evidence</button>
+<p id="aiAnswer"></p>
+</section><section id="osint" class="section">
+<h2>OSINT Search Engine</h2>
+<p>Search open-source intelligence databases.</p>
+<input id="osintQuery" placeholder="Search username, email or domain">
+<button onclick="runOSINT()">Search</button>
+<p id="osintResult"></p>
+</section><section id="tools" class="section">
+<h2>Digital Forensics Tools</h2>
+<div class="card-container">
+<div class="card">
+<h3>Password Strength</h3>
+<input id="passCheck">
+<button onclick="checkPassword()">Check</button>
+<p id="passResult"></p>
+</div>
+<div class="card">
+<h3>Phishing Detector</h3>
+<textarea id="emailText"></textarea>
+<button onclick="scanEmail()">Scan</button>
+<p id="emailResult"></p>
+</div>
+<div class="card">
+<h3>IP Trace</h3>
+<input id="ipInput">
+<button onclick="traceIP()">Trace</button>
+<p id="ipResult"></p>
+</div>
+</div>
+</section><section id="courses" class="section">
+<h2>Cyber Forensics Courses</h2>
+<div class="card">
+<p>• Digital Forensics Fundamentals</p>
+<p>• OSINT Investigation Techniques</p>
+<p>• Cryptocurrency Crime Tracking</p>
+<p>• Mobile Device Forensics</p>
+<button onclick="alert('Course platform backend required')">Start Course</button>
+</div>
+</section><section id="puzzles" class="section">
+<h2>Crime Puzzle Vault</h2>
+<div class="card">
+<p>Hundreds of cybercrime puzzles to solve.</p>
+<button onclick="generatePuzzle()">Generate Puzzle</button>
+<p id="puzzle"></p>
+</div>
+</section><section id="earn" class="section">
+<h2>Monetization</h2>
+<div class="card-container">
+<div class="card">
+<h3>Premium Membership</h3>
+<p>$3/month subscription</p>
+<button onclick="subscribe()">Subscribe</button>
+<p id="subStatus"></p>
+</div>
+<div class="card">
+<h3>Sell Investigation Guides</h3>
+<p>Upload and sell cybersecurity training PDFs.</p>
+</div>
+<div class="card">
+<h3>Bug Bounty Training</h3>
+<p>Learn ethical hacking and earn rewards.</p>
+</div>
+</div>
+</section><section id="leaderboard" class="section">
+<h2>Top Investigators</h2>
+<ul class="leaderboard" id="board">
+<li>Titus <span class="badge">120 pts</span></li>
+<li>Alex <span class="badge">95 pts</span></li>
+<li>Sarah <span class="badge">80 pts</span></li>
+</ul>
+</section><footer>
+<p>CrimeLab Academy Platform</p>
+<p>Future mobile app version planned for Android & iOS</p>
+</footer><script>
+let currentUser="Investigator"
+
+function joinAcademy(){
+alert("Welcome investigator.")
+}
+
+function solveCase(){
+let suspect=prompt("Who hacked the wallet? Alex, Brian, Sarah")
+if(suspect && suspect.toLowerCase()==="brian"){
+alert("Correct suspect identified")
+addPoints()
+}else{alert("Incorrect suspect")}
+}
+
+function addPoints(){
+let board=document.getElementById("board")
+board.innerHTML="<li>"+currentUser+" <span class='badge'>150 pts</span></li>"+board.innerHTML
+}
+
+function generateCase(){
+let crime=document.getElementById("crimeInput").value
+let suspects=["Alex","Jordan","Michael","Sarah"]
+let suspect=suspects[Math.floor(Math.random()*suspects.length)]
+let caseText=`<h3>Generated Case</h3><p>${crime}</p><p>Main suspect: ${suspect}</p>`
+
+document.getElementById("aiCase").innerHTML=caseText
+}
+
+function askAI(){
+aiAnswer.innerText="AI analysis requires external API integration."}
+
+function runOSINT(){
+osintResult.innerText="OSINT search requires external databases."}
+
+function checkPassword(){
+let p=document.getElementById("passCheck").value
+let strength="Weak"
+if(p.length>8 && /[A-Z]/.test(p) && /[0-9]/.test(p)) strength="Strong"
+if(p.length>12 && /[!@#$]/.test(p)) strength="Very Strong"
+passResult.innerText=strength
+}
+
+function scanEmail(){
+let text=document.getElementById("emailText").value
+if(text.includes("password")||text.includes("urgent")||text.includes("click")){
+emailResult.innerText="Likely phishing email"
+}else{emailResult.innerText="No obvious threat"}
+}
+
+function traceIP(){
+ipResult.innerText="Tracing IP (demo mode)"}
+
+function generatePuzzle(){
+let puzzles=["Decode base64 message","Trace suspicious IP","Identify phishing domain"]
+let p=puzzles[Math.floor(Math.random()*puzzles.length)]
+
+document.getElementById("puzzle").innerText=p
+}
+
+function decodeDaily(){
+let decoded=atob(document.getElementById("dailyCode").innerText)
+
+document.getElementById("dailyResult").innerText=decoded
+}
+
+function subscribe(){
+subStatus.innerText="Subscription requires Stripe backend."}
+
+</script></body>
+</html>
